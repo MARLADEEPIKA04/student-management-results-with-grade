@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management Results</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    input, button {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    button {
+      background: #007bff;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #007bff;
+      color: #fff;
+    }
+    tr:nth-child(even) { background: #f9f9f9; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Student Management Results</h2>
+    <form id="studentForm">
+      <input type="text" id="name" placeholder="Student Name" required />
+      <input type="number" id="marks" placeholder="Marks" required />
+      <button type="submit">Add Result</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Marks</th>
+          <th>Grade</th>
+        </tr>
+      </thead>
+      <tbody id="resultTable"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const form = document.getElementById('studentForm');
+    const resultTable = document.getElementById('resultTable');
+    let count = 0;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const marks = parseInt(document.getElementById('marks').value);
+
+      if (!name || isNaN(marks)) return;
+      count++;
+      const grade = getGrade(marks);
+
+      const row = `<tr>
+        <td>${count}</td>
+        <td>${name}</td>
+        <td>${marks}</td>
+        <td>${grade}</td>
+      </tr>`;
+      resultTable.insertAdjacentHTML('beforeend', row);
+
+      form.reset();
+    });
+
+    function getGrade(marks) {
+      if (marks >= 90) return 'A+';
+      if (marks >= 75) return 'A';
+      if (marks >= 60) return 'B';
+      if (marks >= 40) return 'C';
+      return 'F';
+    }
+  </script>
+</body>
+</html>
